@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevCart AI | Intelligent Shopping Copilot</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Background Glow Effects -->
+  <div class="glow-bg">
+    <div class="glow-sphere sphere-1"></div>
+    <div class="glow-sphere sphere-2"></div>
+    <div class="glow-sphere sphere-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Dev<span>Cart AI</span></h1>
+          <p>Powered by Google AI Studio</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-api-modal" class="btn btn-secondary glass" title="API Configuration">
+          <i class="fa-solid fa-key"></i> <span class="hide-mobile">API Key</span>
+        </button>
+        <div class="mode-badge" id="app-mode-badge">
+          <span class="badge-dot pulse"></span>
+          <span id="app-mode-text">Demo Mode</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-layout">
+      <!-- Left Panel: Chat AI Companion -->
+      <section class="panel chat-panel glass">
+        <div class="panel-header">
+          <div class="agent-avatar">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="agent-info">
+            <h3>Aura</h3>
+            <p>Your AI Shopping Expert</p>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <!-- Initial welcome message -->
+          <div class="message system-msg">
+            <div class="msg-avatar"><i class="fa-solid fa-sparkles"></i></div>
+            <div class="msg-bubble">
+              Hi, I'm Aura! I can help you search, compare, and collect products from our premium catalog. You can ask me things like:
+              <ul class="welcome-suggestions">
+                <li>"Help me find high-quality wireless headphones"</li>
+                <li>"Compare the AuraSound Max with EchoBuds Air"</li>
+                <li>"What are the pros and cons of the FitBand Elite?"</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestion Pills -->
+        <div class="suggestions-container" id="suggestions-container">
+          <button class="suggestion-pill" data-prompt="Find wireless headphones under $300">
+            <i class="fa-solid fa-magnifying-glass"></i> Headphones under $300
+          </button>
+          <button class="suggestion-pill" data-prompt="Compare VeloFit Pro and FitBand Elite">
+            <i class="fa-solid fa-code-compare"></i> Compare Fitness Trackers
+          </button>
+          <button class="suggestion-pill" data-prompt="Suggest a smart water bottle with temperature display">
+            <i class="fa-solid fa-droplet"></i> Smart Water Bottle
+          </button>
+          <button class="suggestion-pill" data-prompt="I need an ergonomic chair for long coding sessions">
+            <i class="fa-solid fa-chair"></i> Ergonomic Chair
+          </button>
+        </div>
+
+        <!-- Chat Input Form -->
+        <form class="chat-input-area" id="chat-form">
+          <input type="text" id="chat-input" placeholder="Ask Aura about products..." required autocomplete="off">
+          <button type="submit" class="btn btn-primary" id="btn-send">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </section>
+
+      <!-- Right Panel: Visual Dashboard Workspace -->
+      <section class="panel dashboard-panel glass">
+        <!-- Tabs Navigation -->
+        <nav class="dashboard-tabs">
+          <button class="tab-btn active" data-tab="tab-search" id="tab-btn-search">
+            <i class="fa-solid fa-border-all"></i> Products
+          </button>
+          <button class="tab-btn" data-tab="tab-compare" id="tab-btn-compare">
+            <i class="fa-solid fa-columns"></i> Comparison <span class="badge" id="compare-badge" style="display:none">0</span>
+          </button>
+          <button class="tab-btn" data-tab="tab-cart" id="tab-btn-cart">
+            <i class="fa-solid fa-cart-shopping"></i> Shopping List <span class="badge" id="cart-badge" style="display:none">0</span>
+          </button>
+        </nav>
+
+        <!-- Tab Contents Area -->
+        <div class="tab-contents">
+          <!-- 1. Search Results / Products Grid -->
+          <div class="tab-pane active" id="tab-search">
+            <div class="pane-header">
+              <h2>Product Catalog</h2>
+              <div class="pane-filters">
+                <select id="filter-category" class="glass-select">
+                  <option value="all">All Categories</option>
+                  <option value="electronics">Electronics</option>
+                  <option value="fitness">Fitness & Wearables</option>
+                  <option value="office">Home & Office</option>
+                </select>
+                <div class="search-box glass">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" id="catalog-search" placeholder="Quick filter...">
+                </div>
+              </div>
+            </div>
+
+            <!-- Products Catalog Grid -->
+            <div class="products-grid" id="products-grid">
+              <!-- Will be dynamically populated -->
+            </div>
+          </div>
+
+          <!-- 2. Product Comparison Matrix -->
+          <div class="tab-pane" id="tab-compare">
+            <div class="pane-header">
+              <h2>Compare Products</h2>
+              <button id="btn-clear-compare" class="btn btn-text-danger" style="display:none">
+                <i class="fa-solid fa-trash-can"></i> Clear All
+              </button>
+            </div>
+            
+            <div id="compare-workspace" class="compare-workspace">
+              <!-- Empty state -->
+              <div class="empty-state" id="compare-empty">
+                <div class="empty-icon"><i class="fa-solid fa-chart-simple"></i></div>
+                <h3>Nothing to compare yet</h3>
+                <p>Select products from the catalog or ask the AI Agent to compare items (e.g., <em>"Compare AuraSound Max and EchoBuds Air"</em>).</p>
+              </div>
+
+              <!-- Comparison Table Holder -->
+              <div class="compare-table-container" id="compare-table-container" style="display:none">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Shopping Cart / Cart Details -->
+          <div class="tab-pane" id="tab-cart">
+            <div class="pane-header">
+              <h2>My Shopping List</h2>
+            </div>
+
+            <div id="cart-workspace" class="cart-workspace">
+              <!-- Empty state -->
+              <div class="empty-state" id="cart-empty">
+                <div class="empty-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+                <h3>Your shopping list is empty</h3>
+                <p>Ask Aura to add items to your cart (e.g., <em>"Add the EchoBuds to my list"</em>) or click "Add to List" on product cards.</p>
+              </div>
+
+              <!-- Cart Grid (Items & Summary) -->
+              <div class="cart-layout" id="cart-layout" style="display:none">
+                <div class="cart-items" id="cart-items-container">
+                  <!-- Rendered dynamically -->
+                </div>
+                <div class="cart-summary glass">
+                  <h3>Order Summary</h3>
+                  <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00</span>
+                  </div>
+                  <div class="summary-row">
+                    <span>Estimated Tax (8%)</span>
+                    <span id="cart-tax">$0.00</span>
+                  </div>
+                  <div class="summary-row">
+                    <span>Shipping</span>
+                    <span class="free-shipping">FREE</span>
+                  </div>
+                  <hr class="summary-divider">
+                  <div class="summary-row total">
+                    <span>Estimated Total</span>
+                    <span id="cart-total">$0.00</span>
+                  </div>
+                  <button class="btn btn-primary btn-block" id="btn-checkout">
+                    <i class="fa-solid fa-credit-card"></i> Proceed to Mock Checkout
+                  </button>
+                  <p class="summary-disclaimer"><i class="fa-solid fa-info-circle"></i> This is a simulated checkout process.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- API Key Setup Modal -->
+  <div class="modal-backdrop" id="api-modal" style="display:none">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-gears"></i> API Configuration</h2>
+        <button class="close-btn" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p>To experience the fully autonomous capabilities of the AI Shopping Assistant, connect it to your Google AI Studio account.</p>
+        
+        <div class="form-group">
+          <label for="api-key-input">Gemini API Key</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-key"></i>
+            <input type="password" id="api-key-input" placeholder="AIzaSy...">
+          </div>
+          <p class="field-hint">Don't have a key? Get one for free at the <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio Console <i class="fa-solid fa-up-right-from-square"></i></a>.</p>
+        </div>
+
+        <div class="api-status-card" id="api-status-card">
+          <span class="status-dot"></span>
+          <span id="api-status-text">Not Configured</span>
+        </div>
+
+        <div class="security-note">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span><strong>Privacy Guarantee:</strong> Your API key is stored locally in your browser's <code>localStorage</code> and sent directly to Google APIs. It is never transmitted to any third-party server.</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-use-demo">Use Demo Mode (No Key)</button>
+        <button class="btn btn-primary" id="btn-save-key">Save & Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal (for detail view if needed) -->
+  <div class="modal-backdrop" id="product-detail-modal" style="display:none">
+    <div class="modal-content glass detail-modal-content">
+      <button class="close-btn" id="btn-close-detail-modal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="detail-layout" id="product-detail-layout">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Scripts -->
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
